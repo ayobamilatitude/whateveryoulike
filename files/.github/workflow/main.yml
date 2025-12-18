@@ -1,0 +1,17 @@
+name: "cicdpipeline"
+on:
+  push:
+    branches:
+      -master
+jobs:
+  deployment:
+    runs-on: ubuntu-latest
+    steps:
+    - name: checkout to root directory
+      uses: actions/checkout@v4
+
+    -  name: build the docker image
+       run: sudo docker build -t alarm_clock .
+
+    - name: login docker hub
+      run: sudo docker login -u username -p password
